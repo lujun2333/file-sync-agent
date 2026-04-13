@@ -1,0 +1,37 @@
+source.dir=/data/source
+
+# 多个目标机器，用英文逗号分隔
+targets=node1,node2
+
+# 文件至少稳定 5 秒后才开始同步
+stability.window.ms=5000
+
+# 并发同步线程数
+copy.threads=4
+
+# 启动时先扫描一次已有文件
+initial.sync=true
+
+# 本机命令路径，通常默认即可
+rsync.bin=rsync
+sshpass.bin=sshpass
+
+target.node1.host=10.10.1.11
+target.node1.port=22
+target.node1.user=bigdata
+target.node1.auth.type=key
+target.node1.key.path=/home/bigdata/.ssh/id_rsa
+target.node1.remote.dir=/data/target
+target.node1.remote.rsync.path=rsync
+target.node1.strict.host.key.checking=false
+target.node1.connect.timeout.seconds=10
+
+target.node2.host=10.10.1.12
+target.node2.port=22
+target.node2.user=bigdata
+target.node2.auth.type=password
+target.node2.password=replace-with-real-password
+target.node2.remote.dir=/data/target
+target.node2.remote.rsync.path=rsync
+target.node2.strict.host.key.checking=false
+target.node2.connect.timeout.seconds=10

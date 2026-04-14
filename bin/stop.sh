@@ -2,11 +2,12 @@
 
 set -eu
 
-APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SCRIPT_DIR=$(dirname -- "$0")
+APP_HOME=$(cd -- "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd)
 PID_DIR="$APP_HOME/run"
 
 stop_pid_file() {
-  PID_FILE=$1
+  PID_FILE="$1"
   if [ ! -f "$PID_FILE" ]; then
     return
   fi

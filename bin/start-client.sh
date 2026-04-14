@@ -2,13 +2,13 @@
 
 set -eu
 
-APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SCRIPT_DIR=$(dirname -- "$0")
+APP_HOME=$(cd -- "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd)
 APP_NAME=file-sync-agent-client
 PID_DIR="$APP_HOME/run"
 PID_FILE="$PID_DIR/$APP_NAME.pid"
 CONFIG_FILE="${1:-$APP_HOME/conf/sync-agent.properties}"
 LOG_DIR="${LOG_DIR:-$APP_HOME/logs}"
-JAVA_OPTS="${JAVA_OPTS:-}"
 APP_JAR=$(find "$APP_HOME/lib" -maxdepth 1 -type f -name 'file-sync-agent-*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort | tail -n 1)
 
 mkdir -p "$PID_DIR" "$LOG_DIR"
@@ -27,7 +27,7 @@ if [ -f "$PID_FILE" ]; then
   rm -f "$PID_FILE"
 fi
 
-nohup java $JAVA_OPTS -DLOG_DIR="$LOG_DIR" -jar "$APP_JAR" "$CONFIG_FILE" \
+nohup java -DLOG_DIR="$LOG_DIR" -jar "$APP_JAR" "$CONFIG_FILE" \
   >> "$LOG_DIR/$APP_NAME.out.log" 2>&1 &
 PID=$!
 echo "$PID" > "$PID_FILE"

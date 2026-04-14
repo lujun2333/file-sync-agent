@@ -200,6 +200,12 @@ Default script config paths:
 
 You can also pass a custom config file path as the first argument to the startup scripts.
 
+If you need extra JVM parameters, use `JAVA_TOOL_OPTIONS`, for example:
+
+```bash
+JAVA_TOOL_OPTIONS="-Xms256m -Xmx512m" bin/start-client.sh
+```
+
 ## Path Mapping
 
 If the client sends:

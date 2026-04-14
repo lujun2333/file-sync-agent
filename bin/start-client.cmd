@@ -19,5 +19,5 @@ if not defined APP_JAR (
   exit /b 1
 )
 
-start "%APP_NAME%" /b cmd /c java %JAVA_OPTS% -DLOG_DIR="%LOG_DIR%" -jar "%APP_JAR%" "%CONFIG_FILE%" >> "%LOG_DIR%\%APP_NAME%.out.log" 2>&1
+start "%APP_NAME%" /b cmd /c java -DLOG_DIR="%LOG_DIR%" -jar "%APP_JAR%" "%CONFIG_FILE%" >> "%LOG_DIR%\%APP_NAME%.out.log" 2>&1
 echo Started %APP_NAME% with "%APP_JAR%". Check Task Manager for the java process.

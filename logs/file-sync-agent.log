@@ -1,0 +1,725 @@
+2026-04-14 22:57:07.515 INFO  [pool-2-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:55362, storageDir=C:\Users\50502\AppData\Local\Temp\junit8538706370758511135\receiver-invalid
+2026-04-14 22:57:07.839 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=865a3551-b109-49a4-bf8a-24dd8eca2713 remote=/127.0.0.1:55363 code=INVALID_TOKEN
+2026-04-14 22:57:07.840 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 22:57:07.846 INFO  [pool-3-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:55364, storageDir=C:\Users\50502\AppData\Local\Temp\junit6862000709679353701\receiver
+2026-04-14 22:57:08.174 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=63ff9c3d-bc66-420e-89ad-33acad9b19ca target=node1(tcp:127.0.0.1:55364) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 22:57:08.174 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=63ff9c3d-bc66-420e-89ad-33acad9b19ca from /127.0.0.1:55365 -> C:\Users\50502\AppData\Local\Temp\junit6862000709679353701\receiver\incoming\daily\file.txt
+2026-04-14 22:57:08.175 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:02:54.997 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:02:54.996Z, source=C:\Users\50502\AppData\Local\Temp\junit3738254816684345520\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit3738254816684345520\retry-queue
+2026-04-14 23:02:55.295 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:02:55.296 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit3738254816684345520\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:106)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:233)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:125)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:02:55.300 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit3738254816684345520\retry-queue
+2026-04-14 23:02:56.011 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:02:56.011 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:02:56.060 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:02:56.061 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:02:56.101 INFO  [pool-3-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:57858, storageDir=C:\Users\50502\AppData\Local\Temp\junit1505983435641986816\receiver-invalid
+2026-04-14 23:02:56.425 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:02:56.425 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=6cf18a9f-d3b5-4566-b475-efe0f394d727 remote=/127.0.0.1:57859 code=INVALID_TOKEN
+2026-04-14 23:02:56.432 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:57860, storageDir=C:\Users\50502\AppData\Local\Temp\junit6422391911765405526\receiver
+2026-04-14 23:02:56.758 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=ecd5d9d6-a683-4a87-8e46-254edd8b1602 from /127.0.0.1:57861 -> C:\Users\50502\AppData\Local\Temp\junit6422391911765405526\receiver\incoming\daily\file.txt
+2026-04-14 23:02:56.758 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=ecd5d9d6-a683-4a87-8e46-254edd8b1602 target=node1(tcp:127.0.0.1:57860) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:02:56.759 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:11:45.091 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:11:45.090Z, source=C:\Users\50502\AppData\Local\Temp\junit4090659270281039366\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit4090659270281039366\retry-queue, heartbeatIntervalMs=0
+2026-04-14 23:11:45.396 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:11:45.399 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit4090659270281039366\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:107)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:241)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:130)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:11:45.404 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit4090659270281039366\retry-queue
+2026-04-14 23:11:46.106 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:11:46.107 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:11:46.169 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:11:46.171 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:11:46.221 INFO  [pool-3-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:50746, storageDir=C:\Users\50502\AppData\Local\Temp\junit441947458994025119\receiver-invalid
+2026-04-14 23:11:46.535 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=297a360a-f654-487f-b366-748c504603f1 target=node1(tcp:127.0.0.1:50746) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:11:46.535 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=297a360a-f654-487f-b366-748c504603f1 remote=/127.0.0.1:50750 code=INVALID_TOKEN
+2026-04-14 23:11:46.605 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=297a360a-f654-487f-b366-748c504603f1 remote=/127.0.0.1:50752 code=INVALID_TOKEN
+2026-04-14 23:11:46.606 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:11:46.614 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:50754, storageDir=C:\Users\50502\AppData\Local\Temp\junit9215915575927741149\receiver
+2026-04-14 23:11:46.940 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=88753909-4293-41ec-be70-7f8652c3f081 target=node1(tcp:127.0.0.1:50754) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:11:46.940 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=88753909-4293-41ec-be70-7f8652c3f081 from /127.0.0.1:50757 -> C:\Users\50502\AppData\Local\Temp\junit9215915575927741149\receiver\incoming\daily\file.txt
+2026-04-14 23:11:46.941 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:11:46.960 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:50758, storageDir=C:\Users\50502\AppData\Local\Temp\junit2929033659568044507\receiver-dup
+2026-04-14 23:11:47.283 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=fab2dc88-fb64-4fb2-897e-e1cc9fa5e31e target=node1(tcp:127.0.0.1:50758) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:11:47.283 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=fab2dc88-fb64-4fb2-897e-e1cc9fa5e31e from /127.0.0.1:50760 -> C:\Users\50502\AppData\Local\Temp\junit2929033659568044507\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:11:47.351 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=e9d6edf5-f032-44ec-b5cd-26a1092bd27a target=node1(tcp:127.0.0.1:50758) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:11:47.351 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=e9d6edf5-f032-44ec-b5cd-26a1092bd27a from /127.0.0.1:50762 -> C:\Users\50502\AppData\Local\Temp\junit2929033659568044507\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:11:47.352 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:11:47.369 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:50763, storageDir=C:\Users\50502\AppData\Local\Temp\junit741085768677596962\receiver-heartbeat
+2026-04-14 23:11:47.676 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:12:34.135 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:12:34.134Z, source=C:\Users\50502\AppData\Local\Temp\junit6917118325538088128\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit6917118325538088128\retry-queue, heartbeatIntervalMs=0
+2026-04-14 23:12:34.445 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:12:34.447 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit6917118325538088128\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:107)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:241)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:130)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:12:34.451 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit6917118325538088128\retry-queue
+2026-04-14 23:12:35.147 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:12:35.148 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:12:35.210 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:12:35.212 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:12:35.248 INFO  [pool-3-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53431, storageDir=C:\Users\50502\AppData\Local\Temp\junit8606591072350170352\receiver-invalid
+2026-04-14 23:12:35.559 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=f145e3ff-0865-4167-92e4-c12eef0a714b remote=/127.0.0.1:53432 code=INVALID_TOKEN
+2026-04-14 23:12:35.560 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=f145e3ff-0865-4167-92e4-c12eef0a714b target=node1(tcp:127.0.0.1:53431) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:12:35.618 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:12:35.618 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=f145e3ff-0865-4167-92e4-c12eef0a714b remote=/127.0.0.1:53433 code=INVALID_TOKEN
+2026-04-14 23:12:35.625 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53434, storageDir=C:\Users\50502\AppData\Local\Temp\junit60537051318803824\receiver
+2026-04-14 23:12:35.936 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=299f8f90-d6d9-4589-bd1f-0e07a94b2c1b target=node1(tcp:127.0.0.1:53434) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:12:35.936 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=299f8f90-d6d9-4589-bd1f-0e07a94b2c1b from /127.0.0.1:53435 -> C:\Users\50502\AppData\Local\Temp\junit60537051318803824\receiver\incoming\daily\file.txt
+2026-04-14 23:12:35.937 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:12:35.947 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53436, storageDir=C:\Users\50502\AppData\Local\Temp\junit2734517715133871391\receiver-dup
+2026-04-14 23:12:36.263 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=94e55920-ff40-44c5-8f22-31092a1e4e60 target=node1(tcp:127.0.0.1:53436) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:12:36.263 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=94e55920-ff40-44c5-8f22-31092a1e4e60 from /127.0.0.1:53437 -> C:\Users\50502\AppData\Local\Temp\junit2734517715133871391\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:12:36.322 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=19109d72-7d1a-4ce5-9a5d-9c3b47ad0d43 target=node1(tcp:127.0.0.1:53436) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:12:36.322 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=19109d72-7d1a-4ce5-9a5d-9c3b47ad0d43 from /127.0.0.1:53438 -> C:\Users\50502\AppData\Local\Temp\junit2734517715133871391\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:12:36.322 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:12:36.329 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53439, storageDir=C:\Users\50502\AppData\Local\Temp\junit5357260808568383563\receiver-heartbeat
+2026-04-14 23:12:36.649 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:16:05.539 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:16:05.538Z, source=C:\Users\50502\AppData\Local\Temp\junit1277383952728465480\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit1277383952728465480\retry-queue, heartbeatIntervalMs=0, heartbeatFailureThreshold=3
+2026-04-14 23:16:05.842 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:16:05.842 WARN  [main] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=file transfer consecutiveFailures=1/3 reason=boom
+2026-04-14 23:16:05.844 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit1277383952728465480\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:112)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:245)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:135)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:16:05.849 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit1277383952728465480\retry-queue
+2026-04-14 23:16:06.545 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:16:06.546 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:16:06.607 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:16:06.608 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:16:06.626 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:16:06.626Z, source=C:\Users\50502\AppData\Local\Temp\junit2005853798594857239\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit2005853798594857239\retry-queue, heartbeatIntervalMs=200, heartbeatFailureThreshold=2
+2026-04-14 23:16:06.840 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=1/2 reason=heartbeat down
+2026-04-14 23:16:07.056 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target marked offline target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=2 threshold=2 reason=heartbeat down
+2026-04-14 23:16:07.261 INFO  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target recovered target=node1(tcp:127.0.0.1:9000) action=heartbeat previousConsecutiveFailures=2
+2026-04-14 23:16:07.276 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:16:07.277 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:16:07.304 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53713, storageDir=C:\Users\50502\AppData\Local\Temp\junit8732906740738118860\receiver-invalid
+2026-04-14 23:16:07.615 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=c6317ed9-3bbe-43ec-bf61-7749006dfea4 remote=/127.0.0.1:53714 code=INVALID_TOKEN
+2026-04-14 23:16:07.615 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=c6317ed9-3bbe-43ec-bf61-7749006dfea4 target=node1(tcp:127.0.0.1:53713) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:16:07.672 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:16:07.672 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=c6317ed9-3bbe-43ec-bf61-7749006dfea4 remote=/127.0.0.1:53715 code=INVALID_TOKEN
+2026-04-14 23:16:07.680 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53716, storageDir=C:\Users\50502\AppData\Local\Temp\junit4038586755566822068\receiver
+2026-04-14 23:16:08.003 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=0f4755c0-acb3-4e47-aff5-7010fc9b943e from /127.0.0.1:53717 -> C:\Users\50502\AppData\Local\Temp\junit4038586755566822068\receiver\incoming\daily\file.txt
+2026-04-14 23:16:08.003 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=0f4755c0-acb3-4e47-aff5-7010fc9b943e target=node1(tcp:127.0.0.1:53716) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:16:08.004 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:16:08.010 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53718, storageDir=C:\Users\50502\AppData\Local\Temp\junit971851829148081635\receiver-dup
+2026-04-14 23:16:08.331 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=59ccadf1-615d-478e-b768-7ae089b1daae target=node1(tcp:127.0.0.1:53718) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:16:08.331 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=59ccadf1-615d-478e-b768-7ae089b1daae from /127.0.0.1:53719 -> C:\Users\50502\AppData\Local\Temp\junit971851829148081635\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:16:08.390 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=be2709d8-773f-4fa6-9d4b-275542ff39bd target=node1(tcp:127.0.0.1:53718) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:16:08.390 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=be2709d8-773f-4fa6-9d4b-275542ff39bd from /127.0.0.1:53720 -> C:\Users\50502\AppData\Local\Temp\junit971851829148081635\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:16:08.391 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:16:08.399 INFO  [pool-7-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:53721, storageDir=C:\Users\50502\AppData\Local\Temp\junit1291676696591818109\receiver-heartbeat
+2026-04-14 23:16:08.717 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:20:22.792 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:20:22.791Z, source=C:\Users\50502\AppData\Local\Temp\junit1969501294437920057\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit1969501294437920057\retry-queue, heartbeatIntervalMs=0, heartbeatFailureThreshold=3
+2026-04-14 23:20:23.098 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:20:23.099 WARN  [main] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=file transfer consecutiveFailures=1/3 reason=boom
+2026-04-14 23:20:23.100 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit1969501294437920057\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:121)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:245)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:144)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:20:23.105 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit1969501294437920057\retry-queue
+2026-04-14 23:20:23.801 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:20:23.802 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:20:23.861 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:20:23.863 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:20:23.883 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:20:23.883Z, source=C:\Users\50502\AppData\Local\Temp\junit6956622421272409316\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit6956622421272409316\retry-queue, heartbeatIntervalMs=200, heartbeatFailureThreshold=2
+2026-04-14 23:20:24.093 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=1/2 reason=heartbeat down
+2026-04-14 23:20:24.296 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target marked offline target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=2 threshold=2 reason=heartbeat down
+2026-04-14 23:20:24.499 INFO  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target recovered target=node1(tcp:127.0.0.1:9000) action=heartbeat previousConsecutiveFailures=2
+2026-04-14 23:20:24.531 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:20:24.532 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:20:24.561 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65024, storageDir=C:\Users\50502\AppData\Local\Temp\junit6947375117814177777\receiver-invalid
+2026-04-14 23:20:24.882 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=936a283a-f5de-43d8-af3a-a942a97cddb1 remote=/127.0.0.1:65025 code=INVALID_TOKEN
+2026-04-14 23:20:24.882 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=936a283a-f5de-43d8-af3a-a942a97cddb1 target=node1(tcp:127.0.0.1:65024) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:20:24.937 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=936a283a-f5de-43d8-af3a-a942a97cddb1 remote=/127.0.0.1:65026 code=INVALID_TOKEN
+2026-04-14 23:20:24.937 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:20:24.945 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65027, storageDir=C:\Users\50502\AppData\Local\Temp\junit1069549223633022015\receiver
+2026-04-14 23:20:25.255 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=e41e5cf6-fe97-4c2a-a70c-0539ed9c5e86 target=node1(tcp:127.0.0.1:65027) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:20:25.255 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=e41e5cf6-fe97-4c2a-a70c-0539ed9c5e86 from /127.0.0.1:65028 -> C:\Users\50502\AppData\Local\Temp\junit1069549223633022015\receiver\incoming\daily\file.txt
+2026-04-14 23:20:25.256 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:20:25.264 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65029, storageDir=C:\Users\50502\AppData\Local\Temp\junit4761278526280849820\receiver-dup
+2026-04-14 23:20:25.582 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=c0f3f217-db28-4d8d-bfcf-8ae9240d6403 from /127.0.0.1:65031 -> C:\Users\50502\AppData\Local\Temp\junit4761278526280849820\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:20:25.583 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=c0f3f217-db28-4d8d-bfcf-8ae9240d6403 target=node1(tcp:127.0.0.1:65029) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:20:25.655 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=10543b85-25e1-4bba-8a78-fdeb5f627b7f target=node1(tcp:127.0.0.1:65029) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:20:25.655 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=10543b85-25e1-4bba-8a78-fdeb5f627b7f from /127.0.0.1:65032 -> C:\Users\50502\AppData\Local\Temp\junit4761278526280849820\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:20:25.656 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:20:25.663 INFO  [pool-7-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65033, storageDir=C:\Users\50502\AppData\Local\Temp\junit2627534936711562498\receiver-heartbeat
+2026-04-14 23:20:25.982 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:23:32.624 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:23:32.624Z, source=C:\Users\50502\AppData\Local\Temp\junit6823214173135926590\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit6823214173135926590\retry-queue, heartbeatIntervalMs=0, heartbeatFailureThreshold=3
+2026-04-14 23:23:32.926 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:23:32.927 WARN  [main] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=file transfer consecutiveFailures=1/3 reason=boom
+2026-04-14 23:23:32.928 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit6823214173135926590\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:121)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:245)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:144)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:23:32.943 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit6823214173135926590\retry-queue
+2026-04-14 23:23:33.629 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:23:33.629 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:23:33.708 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:23:33.710 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:23:33.728 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:23:33.728Z, source=C:\Users\50502\AppData\Local\Temp\junit7157287528086450624\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit7157287528086450624\retry-queue, heartbeatIntervalMs=200, heartbeatFailureThreshold=2
+2026-04-14 23:23:33.938 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=1/2 reason=heartbeat down
+2026-04-14 23:23:34.141 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target marked offline target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=2 threshold=2 reason=heartbeat down
+2026-04-14 23:23:34.343 INFO  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target recovered target=node1(tcp:127.0.0.1:9000) action=heartbeat previousConsecutiveFailures=2
+2026-04-14 23:23:34.374 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:23:34.375 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:23:34.405 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65218, storageDir=C:\Users\50502\AppData\Local\Temp\junit6429835006387753991\receiver-invalid
+2026-04-14 23:23:34.730 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=15933c66-9b2c-452c-801b-e31fcf95a839 remote=/127.0.0.1:65219 code=INVALID_TOKEN
+2026-04-14 23:23:34.730 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=15933c66-9b2c-452c-801b-e31fcf95a839 target=node1(tcp:127.0.0.1:65218) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:23:34.785 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=15933c66-9b2c-452c-801b-e31fcf95a839 remote=/127.0.0.1:65220 code=INVALID_TOKEN
+2026-04-14 23:23:34.785 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:23:34.793 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65221, storageDir=C:\Users\50502\AppData\Local\Temp\junit38415298065566398\receiver
+2026-04-14 23:23:35.105 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=531edcb8-1704-44fe-ac51-6272558fbc1b target=node1(tcp:127.0.0.1:65221) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:23:35.105 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=531edcb8-1704-44fe-ac51-6272558fbc1b from /127.0.0.1:65222 -> C:\Users\50502\AppData\Local\Temp\junit38415298065566398\receiver\incoming\daily\file.txt
+2026-04-14 23:23:35.105 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:23:35.111 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65224, storageDir=C:\Users\50502\AppData\Local\Temp\junit5732869681644728365\receiver-dup
+2026-04-14 23:23:35.429 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=8ccb7c4f-364d-4ee6-a9cd-3b8d537a6a4f target=node1(tcp:127.0.0.1:65224) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:23:35.429 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=8ccb7c4f-364d-4ee6-a9cd-3b8d537a6a4f from /127.0.0.1:65225 -> C:\Users\50502\AppData\Local\Temp\junit5732869681644728365\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:23:35.488 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=76d3b569-7ed3-4dc9-afa5-5e2b25bcbaee target=node1(tcp:127.0.0.1:65224) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:23:35.488 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=76d3b569-7ed3-4dc9-afa5-5e2b25bcbaee from /127.0.0.1:65226 -> C:\Users\50502\AppData\Local\Temp\junit5732869681644728365\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:23:35.488 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:23:35.496 INFO  [pool-7-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65227, storageDir=C:\Users\50502\AppData\Local\Temp\junit2464218583042437699\receiver-heartbeat
+2026-04-14 23:23:35.815 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:25:52.776 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:25:52.775Z, source=C:\Users\50502\AppData\Local\Temp\junit855150556316208979\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit855150556316208979\retry-queue, heartbeatIntervalMs=0, heartbeatFailureThreshold=3
+2026-04-14 23:25:53.082 INFO  [main] org.example.DirectorySyncAgent - sync start file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:25:53.083 WARN  [main] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=file transfer consecutiveFailures=1/3 reason=boom
+2026-04-14 23:25:53.087 ERROR [main] org.example.DirectorySyncAgent - sync failed file=C:\Users\50502\AppData\Local\Temp\junit855150556316208979\source\daily\file.txt target=node1(tcp:127.0.0.1:9000)
+java.io.IOException: boom
+	at org.example.DirectorySyncAgentTest$1.syncFile(DirectorySyncAgentTest.java:121)
+	at org.example.DirectorySyncAgent.syncToTargets(DirectorySyncAgent.java:245)
+	at org.example.DirectorySyncAgentTest.retriesFailedFilesFromPersistentQueue(DirectorySyncAgentTest.java:144)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-14 23:25:53.091 INFO  [main] org.example.DirectorySyncAgent - queued retry file=daily\file.txt target=node1(tcp:127.0.0.1:9000) queueDir=C:\Users\50502\AppData\Local\Temp\junit855150556316208979\retry-queue
+2026-04-14 23:25:53.785 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry queued file=daily\file.txt target=node1(tcp:127.0.0.1:9000) previousAttempts=1
+2026-04-14 23:25:53.786 INFO  [retry-scheduler-1] org.example.DirectorySyncAgent - retry success file=daily\file.txt target=node1(tcp:127.0.0.1:9000)
+2026-04-14 23:25:53.866 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:25:53.867 INFO  [pool-2-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:25:53.891 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - file-sync-agent started at 2026-04-14T15:25:53.891Z, source=C:\Users\50502\AppData\Local\Temp\junit1116776239073911622\source, targets=[node1(tcp:127.0.0.1:9000)], stabilityWindowMs=500, copyThreads=1, retryQueueDir=C:\Users\50502\AppData\Local\Temp\junit1116776239073911622\retry-queue, heartbeatIntervalMs=200, heartbeatFailureThreshold=2
+2026-04-14 23:25:54.096 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target failure target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=1/2 reason=heartbeat down
+2026-04-14 23:25:54.312 WARN  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target marked offline target=node1(tcp:127.0.0.1:9000) action=heartbeat consecutiveFailures=2 threshold=2 reason=heartbeat down
+2026-04-14 23:25:54.515 INFO  [heartbeat-scheduler-1] org.example.DirectorySyncAgent - target recovered target=node1(tcp:127.0.0.1:9000) action=heartbeat previousConsecutiveFailures=2
+2026-04-14 23:25:54.547 INFO  [main] org.example.DirectorySyncAgent - shutting down file-sync-agent
+2026-04-14 23:25:54.547 INFO  [pool-3-thread-1] org.example.DirectorySyncAgent - watch service closed
+2026-04-14 23:25:54.574 INFO  [pool-4-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65351, storageDir=C:\Users\50502\AppData\Local\Temp\junit247760271903408480\receiver-invalid
+2026-04-14 23:25:54.885 WARN  [tcp-receiver-1] org.example.TcpFileReceiverServer - tcp receive rejected requestId=535f0ca9-b0b3-423a-b33f-f7b6e98b450a remote=/127.0.0.1:65352 code=INVALID_TOKEN
+2026-04-14 23:25:54.885 WARN  [main] org.example.TcpFileTransferClient - tcp transfer retry requestId=535f0ca9-b0b3-423a-b33f-f7b6e98b450a target=node1(tcp:127.0.0.1:65351) file=incoming/daily/file.txt attempt=1/2 reason=serverStatus=ERR, code=INVALID_TOKEN, message=invalid token
+2026-04-14 23:25:54.956 WARN  [tcp-receiver-2] org.example.TcpFileReceiverServer - tcp receive rejected requestId=535f0ca9-b0b3-423a-b33f-f7b6e98b450a remote=/127.0.0.1:65353 code=INVALID_TOKEN
+2026-04-14 23:25:54.956 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:25:54.962 INFO  [pool-5-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65354, storageDir=C:\Users\50502\AppData\Local\Temp\junit7165743025310516308\receiver
+2026-04-14 23:25:55.313 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=d4fb2bb7-54ee-449d-a827-e216d6d08012 target=node1(tcp:127.0.0.1:65354) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:25:55.313 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=d4fb2bb7-54ee-449d-a827-e216d6d08012 from /127.0.0.1:65355 -> C:\Users\50502\AppData\Local\Temp\junit7165743025310516308\receiver\incoming\daily\file.txt
+2026-04-14 23:25:55.314 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:25:55.321 INFO  [pool-6-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65356, storageDir=C:\Users\50502\AppData\Local\Temp\junit3013046447546505213\receiver-dup
+2026-04-14 23:25:55.647 INFO  [main] org.example.TcpFileTransferClient - tcp transfer success requestId=69d65d1d-bc44-41c3-9e99-77dea52aef6b target=node1(tcp:127.0.0.1:65356) file=incoming/daily/file.txt message=stored incoming/daily/file.txt
+2026-04-14 23:25:55.647 INFO  [tcp-receiver-1] org.example.TcpFileReceiverServer - received file requestId=69d65d1d-bc44-41c3-9e99-77dea52aef6b from /127.0.0.1:65357 -> C:\Users\50502\AppData\Local\Temp\junit3013046447546505213\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:25:55.719 INFO  [main] org.example.TcpFileTransferClient - tcp transfer skipped requestId=82e932d1-e926-48f4-85bd-3ca7a2b47934 target=node1(tcp:127.0.0.1:65356) file=incoming/daily/file.txt message=already exists
+2026-04-14 23:25:55.719 INFO  [tcp-receiver-2] org.example.TcpFileReceiverServer - duplicate file skipped requestId=82e932d1-e926-48f4-85bd-3ca7a2b47934 from /127.0.0.1:65358 -> C:\Users\50502\AppData\Local\Temp\junit3013046447546505213\receiver-dup\incoming\daily\file.txt
+2026-04-14 23:25:55.721 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped
+2026-04-14 23:25:55.728 INFO  [pool-7-thread-1] org.example.TcpFileReceiverServer - tcp receiver started at 127.0.0.1:65359, storageDir=C:\Users\50502\AppData\Local\Temp\junit202970166424996199\receiver-heartbeat
+2026-04-14 23:25:56.045 INFO  [main] org.example.TcpFileReceiverServer - tcp receiver stopped

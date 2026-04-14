@@ -1,52 +1,47 @@
 package org.example;
 
-import java.nio.file.Path;
-import java.util.Locale;
 import java.util.Objects;
 
 public final class SyncTarget {
     private final String name;
     private final String host;
     private final int port;
-    private final String user;
-    private final AuthType authType;
-    private final String password;
-    private final Path keyPath;
+    private final String token;
     private final String remoteDir;
-    private final String remoteRsyncPath;
-    private final boolean strictHostKeyChecking;
     private final int connectTimeoutSeconds;
+    private final int maxRetries;
+    private final long retryBackoffMs;
 
     public SyncTarget(
             String name,
             String host,
             int port,
-            String user,
-            AuthType authType,
-            String password,
-            Path keyPath,
+            String token,
             String remoteDir,
-            String remoteRsyncPath,
-            boolean strictHostKeyChecking,
-            int connectTimeoutSeconds
+            int connectTimeoutSeconds,
+            int maxRetries,
+            long retryBackoffMs
     ) {
         this.name = Objects.requireNonNull(name, "name");
         this.host = Objects.requireNonNull(host, "host");
         this.port = port;
-        this.user = Objects.requireNonNull(user, "user");
-        this.authType = Objects.requireNonNull(authType, "authType");
-        this.password = password;
-        this.keyPath = keyPath;
+        this.token = Objects.requireNonNull(token, "token");
         this.remoteDir = Objects.requireNonNull(remoteDir, "remoteDir");
-        this.remoteRsyncPath = Objects.requireNonNull(remoteRsyncPath, "remoteRsyncPath");
-        this.strictHostKeyChecking = strictHostKeyChecking;
         this.connectTimeoutSeconds = connectTimeoutSeconds;
+        this.maxRetries = maxRetries;
+        this.retryBackoffMs = retryBackoffMs;
 
         if (port < 1) {
             throw new IllegalArgumentException("port must be > 0");
         }
         if (connectTimeoutSeconds < 1) {
             throw new IllegalArgumentException("connectTimeoutSeconds must be > 0");
+        }
+        if (maxRetries < 0) {
+            throw new IllegalArgumentException("maxRetries must be >= 0");
+        }
+        if (retryBackoffMs < 0L) {
+            throw new IllegalArgumentException("retryBackoffMs must be >= 0");
         }
     }
 
@@ -62,49 +57,28 @@ public final class SyncTarget {
         return port;
     }
 
-    public String user() {
-        return user;
-    }
-
-    public AuthType authType() {
-        return authType;
-    }
-
-    public String password() {
-        return password;
-    }
-
-    public Path keyPath() {
-        return keyPath;
+    public String token() {
+        return token;
     }
 
     public String remoteDir() {
         return remoteDir;
     }
 
-    public String remoteRsyncPath() {
-        return remoteRsyncPath;
-    }
-
-    public boolean strictHostKeyChecking() {
-        return strictHostKeyChecking;
-    }
-
     public int connectTimeoutSeconds() {
         return connectTimeoutSeconds;
     }
 
-    @Override
-    public String toString() {
-        return name + "(" + user + "@" + host + ":" + port + ")";
+    public int maxRetries() {
+        return maxRetries;
     }
 
-    public enum AuthType {
-        KEY,
-        PASSWORD;
+    public long retryBackoffMs() {
+        return retryBackoffMs;
+    }
 
-        static AuthType parse(String value) {
-            return valueOf(value.trim().toUpperCase(Locale.ROOT));
-        }
+    @Override
+    public String toString() {
+        return name + "(tcp:" + host + ":" + port + ")";
     }
 }

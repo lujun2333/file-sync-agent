@@ -1,5 +1,8 @@
 package org.example;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.IOException;
 import java.nio.file.ClosedWatchServiceException;
 import java.nio.file.FileVisitResult;
@@ -31,33 +34,62 @@ import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
 import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
 
 public final class DirectorySyncAgent implements AutoCloseable {
+    private static final Logger LOGGER = LoggerFactory.getLogger(DirectorySyncAgent.class);
+
     private final SyncAgentConfig config;
     private final WatchService watchService;
     private final ScheduledExecutorService scheduler;
+    private final ScheduledExecutorService retryScheduler;
+    private final ScheduledExecutorService heartbeatScheduler;
     private final ExecutorService copyWorkers;
     private final Map<WatchKey, Path> watchKeys = new ConcurrentHashMap<WatchKey, Path>();
     private final Map<Path, PendingCopy> pendingCopies = new ConcurrentHashMap<Path, PendingCopy>();
+    private final Map<String, TargetHealth> targetHealth = new ConcurrentHashMap<String, TargetHealth>();
     private final AtomicBoolean running = new AtomicBoolean(true);
-    private final RsyncClient rsyncClient;
+    private final FileTransferClient fileTransferClient;
+    private final RetryQueueStore retryQueueStore;
 
     public DirectorySyncAgent(SyncAgentConfig config) throws IOException {
+        this(config, new DefaultFileTransferClient(config));
+    }
+
+    DirectorySyncAgent(SyncAgentConfig config, FileTransferClient fileTransferClient) throws IOException {
         this.config = Objects.requireNonNull(config, "config");
+        this.fileTransferClient = Objects.requireNonNull(fileTransferClient, "fileTransferClient");
         this.watchService = config.sourceDir().getFileSystem().newWatchService();
         this.scheduler = Executors.newSingleThreadScheduledExecutor(namedFactory("sync-scheduler"));
+        this.retryScheduler = Executors.newSingleThreadScheduledExecutor(namedFactory("retry-scheduler"));
+        this.heartbeatScheduler = Executors.newSingleThreadScheduledExecutor(namedFactory("heartbeat-scheduler"));
         this.copyWorkers = Executors.newFixedThreadPool(config.copyThreads(), namedFactory("sync-copy"));
-        this.rsyncClient = new RsyncClient(config);
+        this.retryQueueStore = new RetryQueueStore(config.retryQueueDir());
+        this.retryQueueStore.ensureInitialized();
+        for (SyncTarget target : config.targets()) {
+            targetHealth.put(target.name(), new TargetHealth());
+        }
     }
 
     public void start() throws IOException, InterruptedException {
         prepareDirectories();
         registerAll(config.sourceDir());
+        processRetryQueue();
+        retryScheduler.scheduleWithFixedDelay(new RetryQueueTask(),
+                config.retryQueueIntervalMs(),
+                config.retryQueueIntervalMs(),
+                TimeUnit.MILLISECONDS);
+        if (config.heartbeatIntervalMs() > 0L) {
+            heartbeatScheduler.scheduleWithFixedDelay(new HeartbeatTask(),
+                    config.heartbeatIntervalMs(),
+                    config.heartbeatIntervalMs(),
+                    TimeUnit.MILLISECONDS);
+        }
         if (config.initialSync()) {
             initialSync();
         }
 
-        System.out.printf(
-                "file-sync-agent started at %s%nsource=%s%ntargets=%s%nstabilityWindowMs=%d%n",
-                Instant.now(), config.sourceDir(), config.targets(), config.stabilityWindowMs());
+        LOGGER.info(
+                "file-sync-agent started at {}, source={}, targets={}, stabilityWindowMs={}, copyThreads={}, retryQueueDir={}, heartbeatIntervalMs={}, heartbeatFailureThreshold={}",
+                Instant.now(), config.sourceDir(), config.targets(), config.stabilityWindowMs(), config.copyThreads(),
+                config.retryQueueDir(), config.heartbeatIntervalMs(), config.heartbeatFailureThreshold());
         eventLoop();
     }
 
@@ -77,7 +109,7 @@ public final class DirectorySyncAgent implements AutoCloseable {
 
             @Override
             public FileVisitResult visitFileFailed(Path file, IOException exc) {
-                System.err.printf("skip unreadable file %s: %s%n", file, exc.getMessage());
+                LOGGER.warn("skip unreadable file {}", file, exc);
                 return CONTINUE;
             }
         });
@@ -116,11 +148,12 @@ public final class DirectorySyncAgent implements AutoCloseable {
                     try {
                         initialSync();
                     } catch (IOException e) {
-                        System.err.printf("rescan failed: %s%n", e.getMessage());
+                        LOGGER.error("rescan failed", e);
                     }
                 }
             }
         } catch (ClosedWatchServiceException ignored) {
+            LOGGER.info("watch service closed");
         }
     }
 
@@ -135,10 +168,11 @@ public final class DirectorySyncAgent implements AutoCloseable {
             }
 
             if (kind == ENTRY_CREATE || kind == ENTRY_MODIFY) {
+                LOGGER.debug("detected {} for {}", kind.name(), path);
                 scheduleCopy(path);
             }
         } catch (IOException e) {
-            System.err.printf("failed to handle event for %s: %s%n", path, e.getMessage());
+            LOGGER.error("failed to handle event for {}", path, e);
         }
     }
 
@@ -156,12 +190,16 @@ public final class DirectorySyncAgent implements AutoCloseable {
         if (!running.get() || !Files.exists(file) || Files.isDirectory(file)) {
             return;
         }
+        if (!config.matchesFile(file)) {
+            LOGGER.debug("skip file by suffix filter {}", file);
+            return;
+        }
 
         FileSnapshot snapshot;
         try {
             snapshot = FileSnapshot.capture(file);
         } catch (IOException e) {
-            System.err.printf("failed to capture %s: %s%n", file, e.getMessage());
+            LOGGER.error("failed to capture {}", file, e);
             return;
         }
 
@@ -194,7 +232,7 @@ public final class DirectorySyncAgent implements AutoCloseable {
             pendingCopies.remove(file);
             copyWorkers.submit(new SyncToTargetsTask(file, current));
         } catch (IOException e) {
-            System.err.printf("stability check failed for %s: %s%n", file, e.getMessage());
+            LOGGER.error("stability check failed for {}", file, e);
         } catch (RejectedExecutionException ignored) {
         }
     }
@@ -203,13 +241,85 @@ public final class DirectorySyncAgent implements AutoCloseable {
         Path relative = config.sourceDir().relativize(sourceFile);
         for (SyncTarget target : config.targets()) {
             try {
-                rsyncClient.syncFile(sourceFile, relative, snapshot, target);
+                LOGGER.info("sync start file={} target={}", relative, target);
+                fileTransferClient.syncFile(sourceFile, relative, snapshot, target);
+                markTargetSuccess(target, "file transfer");
+                retryQueueStore.remove(target.name(), relative);
+                LOGGER.info("sync success file={} target={}", relative, target);
             } catch (IOException e) {
-                System.err.printf("sync failed %s -> %s: %s%n", sourceFile, target, e.getMessage());
+                markTargetFailure(target, "file transfer", e);
+                LOGGER.error("sync failed file={} target={}", sourceFile, target, e);
+                enqueueRetry(target, relative, e);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
+                LOGGER.warn("sync interrupted for {}", sourceFile, e);
                 return;
             }
+        }
+    }
+
+    private void enqueueRetry(SyncTarget target, Path relative, IOException e) {
+        try {
+            retryQueueStore.enqueue(target.name(), relative, e.getMessage());
+            LOGGER.info("queued retry file={} target={} queueDir={}", relative, target, config.retryQueueDir());
+        } catch (IOException queueError) {
+            LOGGER.error("failed to enqueue retry file={} target={}", relative, target, queueError);
+        }
+    }
+
+    private void processRetryQueue() {
+        try {
+            for (RetryQueueStore.RetryEntry entry : retryQueueStore.listEntries()) {
+                processRetryEntry(entry);
+            }
+        } catch (IOException e) {
+            LOGGER.error("failed to process retry queue", e);
+        }
+    }
+
+    private void processRetryEntry(RetryQueueStore.RetryEntry entry) {
+        SyncTarget target = config.findTargetByName(entry.targetName());
+        if (target == null) {
+            LOGGER.warn("remove retry entry with missing target {}", entry.targetName());
+            removeRetryEntry(entry);
+            return;
+        }
+
+        Path sourceFile = config.sourceDir().resolve(entry.relativePath()).normalize();
+        if (!Files.exists(sourceFile) || Files.isDirectory(sourceFile)) {
+            LOGGER.warn("remove stale retry entry for missing file {}", sourceFile);
+            removeRetryEntry(entry);
+            return;
+        }
+        if (!config.matchesFile(sourceFile)) {
+            LOGGER.info("remove retry entry filtered by suffix {}", sourceFile);
+            removeRetryEntry(entry);
+            return;
+        }
+
+        try {
+            FileSnapshot snapshot = FileSnapshot.capture(sourceFile);
+            LOGGER.info("retry queued file={} target={} previousAttempts={}",
+                    entry.relativePath(), target, entry.attemptCount());
+            fileTransferClient.syncFile(sourceFile, entry.relativePath(), snapshot, target);
+            markTargetSuccess(target, "retry");
+            removeRetryEntry(entry);
+            LOGGER.info("retry success file={} target={}", entry.relativePath(), target);
+        } catch (IOException e) {
+            markTargetFailure(target, "retry", e);
+            LOGGER.warn("retry failed file={} target={} attemptCount={} reason={}",
+                    entry.relativePath(), target, entry.attemptCount(), e.getMessage());
+            enqueueRetry(target, entry.relativePath(), e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private void removeRetryEntry(RetryQueueStore.RetryEntry entry) {
+        try {
+            retryQueueStore.remove(entry);
+        } catch (IOException e) {
+            LOGGER.error("failed to remove retry entry {}", entry.file(), e);
         }
     }
 
@@ -224,11 +334,23 @@ public final class DirectorySyncAgent implements AutoCloseable {
         });
     }
 
+    boolean isTargetOffline(String targetName) {
+        TargetHealth health = targetHealth.get(targetName);
+        return health != null && health.offline.get();
+    }
+
+    int consecutiveFailures(String targetName) {
+        TargetHealth health = targetHealth.get(targetName);
+        return health == null ? 0 : health.consecutiveFailures.get();
+    }
+
     @Override
     public void close() {
         if (!running.compareAndSet(true, false)) {
             return;
         }
+
+        LOGGER.info("shutting down file-sync-agent");
 
         for (PendingCopy pendingCopy : pendingCopies.values()) {
             pendingCopy.future.cancel(false);
@@ -241,7 +363,67 @@ public final class DirectorySyncAgent implements AutoCloseable {
         }
 
         scheduler.shutdownNow();
+        retryScheduler.shutdownNow();
+        heartbeatScheduler.shutdownNow();
         copyWorkers.shutdownNow();
+    }
+
+    private void sendHeartbeats() {
+        for (SyncTarget target : config.targets()) {
+            try {
+                fileTransferClient.sendHeartbeat(target);
+                markTargetSuccess(target, "heartbeat");
+            } catch (IOException e) {
+                markTargetFailure(target, "heartbeat", e);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
+
+    private void markTargetSuccess(SyncTarget target, String action) {
+        TargetHealth health = targetHealth.get(target.name());
+        if (health == null) {
+            return;
+        }
+
+        int previousFailures = health.consecutiveFailures.getAndSet(0);
+        boolean wasOffline = health.offline.getAndSet(false);
+        health.lastSuccessEpochMs = System.currentTimeMillis();
+
+        if (wasOffline) {
+            LOGGER.info("target recovered target={} action={} previousConsecutiveFailures={}",
+                    target, action, previousFailures);
+        } else {
+            LOGGER.debug("target healthy target={} action={}", target, action);
+        }
+    }
+
+    private void markTargetFailure(SyncTarget target, String action, IOException error) {
+        TargetHealth health = targetHealth.get(target.name());
+        if (health == null) {
+            LOGGER.warn("target failure target={} action={} reason={}", target, action, error.getMessage());
+            return;
+        }
+
+        int failures = health.consecutiveFailures.incrementAndGet();
+        health.lastFailureEpochMs = System.currentTimeMillis();
+
+        if (failures >= config.heartbeatFailureThreshold()) {
+            if (health.offline.compareAndSet(false, true)) {
+                LOGGER.warn(
+                        "target marked offline target={} action={} consecutiveFailures={} threshold={} reason={}",
+                        target, action, failures, config.heartbeatFailureThreshold(), error.getMessage());
+            } else {
+                LOGGER.debug("target still offline target={} action={} consecutiveFailures={} reason={}",
+                        target, action, failures, error.getMessage());
+            }
+            return;
+        }
+
+        LOGGER.warn("target failure target={} action={} consecutiveFailures={}/{} reason={}",
+                target, action, failures, config.heartbeatFailureThreshold(), error.getMessage());
     }
 
     private static ThreadFactory namedFactory(final String prefix) {
@@ -265,6 +447,13 @@ public final class DirectorySyncAgent implements AutoCloseable {
             this.snapshot = snapshot;
             this.future = future;
         }
+    }
+
+    static final class TargetHealth {
+        private final AtomicInteger consecutiveFailures = new AtomicInteger();
+        private final AtomicBoolean offline = new AtomicBoolean(false);
+        private volatile long lastSuccessEpochMs;
+        private volatile long lastFailureEpochMs;
     }
 
     static final class FileSnapshot {
@@ -329,6 +518,20 @@ public final class DirectorySyncAgent implements AutoCloseable {
         @Override
         public void run() {
             syncToTargets(file, snapshot);
+        }
+    }
+
+    private final class RetryQueueTask implements Runnable {
+        @Override
+        public void run() {
+            processRetryQueue();
+        }
+    }
+
+    private final class HeartbeatTask implements Runnable {
+        @Override
+        public void run() {
+            sendHeartbeats();
         }
     }
 }
